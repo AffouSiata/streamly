@@ -1,0 +1,7 @@
+Jeton d'accès en lecture à l'API : 
+eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJkODE0Zjg0NGQ3ZmNmN2I1MzEwYzRhYjU3NDExMWJjOCIsIm5iZiI6MTY0MTgwMjY1NS43Niwic3ViIjoiNjFkYmViOWY5MjRjZTUwMDhjYjc0MTA3Iiwic2NvcGVzIjpbImFwaV9yZWFkIl0sInZlcnNpb24iOjF9.gkA0CPNue8OSUUQ8pKbxWCVWth3RwW9zCggXTwDITgs
+
+Clé d'API: d814f844d7fcf7b5310c4ab574111bc8
+https://api.themoviedb.org/3/movie/popular?d814f844d7fcf7b5310c4ab574111bc8=TA_CLE&language=fr-FR
+
+https://api.themoviedb.org/3/genre/movie/list?api_key=d814f844d7fcf7b5310c4ab574111bc8&language=fr-FR
