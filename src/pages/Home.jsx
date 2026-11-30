@@ -10,6 +10,8 @@ import MovieRow from '../components/MovieRow'
 
 
 
+
+
 import { getPopularMovies,getMovieGenres,getTopRatedMovies, getTopRatedSeries,getTvGenres,getTrending } from "../services/api"
 import { useState, useEffect } from "react"
 
@@ -22,27 +24,37 @@ function Home() {
   const [trending, setTrending] = useState([])
 
 
+  console.log(topRatedMovies[0])
+
+
 
 
   useEffect(()=>{
     async function chrg1 (){
         try{
+
+          // films populaires
           const films = await getPopularMovies()
           setPopularMovies(films)
 
-          const listeGenres = await getMovieGenres()
           
-
+          
+          // recommander
           const toprated = await getTopRatedMovies()
           setTopRatedMovies(toprated)
 
+          // serie a ne pas manquer
           const series = await getTopRatedSeries()
           setTopRatedSeries(series)
           
-          const genresSeries = await getTvGenres()
-        
+          
+          // films tendances
           const tendance = await getTrending()
           setTrending(tendance)
+
+          // liste des genres chez movies et series db  
+          const genresSeries = await getTvGenres()
+          const listeGenres = await getMovieGenres()
 
           setGenres([...listeGenres, ...genresSeries])
 
@@ -60,6 +72,8 @@ function Home() {
     return genreIds.map((id) => genres.find((g) => g.id === id)?.name).join(", ")
   }
 
+
+  
   return (
     <div className="flex min-h-screen bg-[#0F0B1A]">
       <Sidebar />
@@ -69,9 +83,9 @@ function Home() {
         <main className="pt-15 px-2 flex flex-col gap-8">
             <Hero />
               <MovieRow title={'Tendances du moment'} icon={<Flame size={24} className="text-[#7417E8]" />}  movies={trending} getGenreNames={getGenreNames}/>
-              <MovieRow title={'Films populaires'} icon={<Film size={24} className="text-[#7417E8]" />}  movies={popularMovies} getGenreNames={getGenreNames}/>
+              <MovieRow title={'Films populaires'} icon={<Film size={24} className="text-[#7417E8]" />}  movies={popularMovies} getGenreNames={getGenreNames} type="movie"/>
               <MovieRow title={'Recommandé pour vous'} icon={<Star size={24} className="text-[#7417E8]" />}  movies={topRatedMovies} getGenreNames={getGenreNames}/>
-              <MovieRow title={'Séries à ne pas manquer'} icon={<Tv size={24} className="text-[#7417E8]" />}  movies={topRatedSeries} getGenreNames={getGenreNames}/>
+              <MovieRow title={'Séries à ne pas manquer'} icon={<Tv size={24} className="text-[#7417E8]" />}  movies={topRatedSeries} getGenreNames={getGenreNames} type="tv"/>
             <PromoBanner />
             <Footer />
         </main>

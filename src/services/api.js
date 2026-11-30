@@ -17,7 +17,7 @@ export async function getPopularMovies(){
 
 
 
-// fonction des images permet d
+// fonction des images permet 
 export  function getImageUrl(path){
     if(path){
         return `${IMAGE_URL}${path}`
@@ -83,4 +83,31 @@ export async function getTrending(){
     }
     const data = await res.json()
     return data.results
+}
+
+export async function getDetail(type,id){
+    
+    const res = await fetch(`${API_URL}/${type}/${id}?api_key=${API_KEY}`)
+
+
+    if(!res.ok){
+        throw new Error ("erreur lors de la reucperation")
+    }
+
+    const data = (await res.json())
+     console.log("Données TMDB :", data);
+    return data
+    
+   
+}
+export async function getRecommendations(type, id){
+
+    const res = await fetch(`${API_URL}/${type}/${id}/recommendations?api_key=${API_KEY}`)
+    if(!res.ok){
+        throw new Error ("erreur lors de la reucperation")
+    }
+
+    const data = (await res.json())
+     console.log("Données TMDB :", data);
+    return data 
 }

@@ -1,9 +1,11 @@
-import { Heart } from 'lucide-react'
+import { Heart } from 'lucide-react' 
 import Img1 from '../assets/images1.png'
+import { Link } from 'react-router-dom'
 
-function MovieCard({ title, year, genre, image }) {
+function MovieCard({ title, year, genre, image,id, type }) {
+    
   return (
-    <div className="flex flex-col">
+    <Link to={`/details/${type}/${id}`} className="flex flex-col">
         <div className="relative w-full aspect-[2/3] rounded-lg overflow-hidden bg-[#151D3B]">
             <img src={image || Img1} alt={title} className="w-full h-full object-cover" />
             <span className="absolute top-2 right-2 bg-[#7417E8] text-white text-xs font-bold px-2 py-1 rounded-full">HD</span>
@@ -19,7 +21,7 @@ function MovieCard({ title, year, genre, image }) {
                 <span className="truncate min-w-0">{genre}</span>
             </div>
         </div>
-    </div>
+    </Link>
   )
 }
 
